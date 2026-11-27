@@ -4,25 +4,20 @@ const CanvasLoader = () => {
   const { progress } = useProgress();
   return (
     <Html
-      as='div'
+      as="div"
       center
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        flexDirection: "column",
-      }}
+      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}
     >
-      <span className='canvas-loader'></span>
+      <span className="canvas-loader" />
       <p
         style={{
-          fontSize: 14,
-          color: "#F1F1F1",
-          fontWeight: 800,
-          marginTop: 40,
+          fontFamily: '"JetBrains Mono Variable", monospace',
+          fontSize: 12,
+          letterSpacing: "0.2em",
+          color: "#e9e7ff",
         }}
       >
-        {progress.toFixed(2)}%
+        LOADING {progress.toFixed(0)}%
       </p>
     </Html>
   );

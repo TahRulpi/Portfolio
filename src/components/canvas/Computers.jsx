@@ -4,7 +4,7 @@ import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
 import CanvasLoader from "../Loader";
 
-const Computers = ({ isMobile }) => {
+const Computers = ({ isMobile, isTablet }) => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
 
   return (
@@ -21,8 +21,8 @@ const Computers = ({ isMobile }) => {
       <pointLight intensity={1} />
       <primitive
         object={computer.scene}
-        scale={isMobile ? 1 : 1.9}
-        position={isMobile ? [5, -3, -2.2] : [4, -2, -1.5]}
+        scale={isMobile ? 0.85 : isTablet ? 1.2 : 1.9}
+        position={isMobile ? [0, -3.5, 0.6] : isTablet ? [0, -3.6, 0] : [4, -2, -1.5]}
         rotation={[0.1, 0.2, -0.1]}
       />
     </mesh>
@@ -31,6 +31,15 @@ const Computers = ({ isMobile }) => {
 
 const ComputersCanvas = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
+
+  useEffect(() => {
+    const tabletQuery = window.matchMedia("(min-width: 501px) and (max-width: 1023px)");
+    setIsTablet(tabletQuery.matches);
+    const onChange = (event) => setIsTablet(event.matches);
+    tabletQuery.addEventListener("change", onChange);
+    return () => tabletQuery.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     // Add a listener for changes to the screen size
@@ -67,7 +76,7 @@ const ComputersCanvas = () => {
           maxPolarAngle={Math.PI / 2}
           minPolarAngle={Math.PI / 2}
         />
-        <Computers isMobile={isMobile} />
+        <Computers isMobile={isMobile} isTablet={isTablet} />
       </Suspense>
 
       <Preload all />

@@ -1,42 +1,34 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
+import { HiPaperAirplane } from "react-icons/hi2";
 
-import { styles } from "../styles";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
+import { socials } from "../constants/socials";
+import SectionHeader from "./SectionHeader";
 
 const Contact = () => {
   const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // "success" | "error" | null
 
   const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value,
-    });
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
+    setStatus(null);
 
     emailjs
       .send(
-        'service_6d4m9te',
-        'template_fmohisu',
-        //import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        //import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+        "service_6d4m9te",
+        "template_fmohisu",
         {
           from_name: form.name,
           to_name: "Rulpi",
@@ -44,120 +36,114 @@ const Contact = () => {
           to_email: "tahrulpi97@gmail.com",
           message: form.message,
         },
-        '4yMPpXoopN-SgdPqC'
-       // import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
+        "4yMPpXoopN-SgdPqC"
       )
       .then(
         () => {
           setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
+          setStatus("success");
+          setForm({ name: "", email: "", message: "" });
         },
         (error) => {
           setLoading(false);
+          setStatus("error");
           console.error(error);
-
-          alert("Ahh, something went wrong. Please try again.");
         }
       );
   };
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
+    <div className="flex flex-col-reverse gap-10 overflow-hidden xl:mt-6 xl:flex-row">
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] p-8 rounded-2xl'
-        style={{
-          background: "linear-gradient(to bottom, #FFC0CB, #E6E6FA)", // Pink to lavender gradient
-        }}
+        className="glass gradient-border flex-[0.8] p-7 sm:p-10"
       >
-        <p className={styles.sectionSubText} style={{ color: "#4B0082" }}> {/* Lavender text */}
-          Get in touch
+        <SectionHeader level="06" label="Get in touch" title="Contact" accent="." />
+        <p className="mt-4 text-[15.5px] text-secondary">
+          Have a game idea, a role, or just want to say hi? Drop a message.
         </p>
-        <h3 className={styles.sectionHeadText} style={{ color: "#4B0082" }}> {/* Lavender text */}
-          Contact.
-        </h3>
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
-        >
-          <label className='flex flex-col'>
-            <span className='font-medium mb-4' style={{ color: "#4B0082" }}> {/* Lavender text */}
-              Your Name
+        <form ref={formRef} onSubmit={handleSubmit} className="mt-10 flex flex-col gap-6">
+          <label className="flex flex-col gap-2.5">
+            <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/60">
+              Your name
             </span>
             <input
-              type='text'
-              name='name'
+              type="text"
+              name="name"
+              required
               value={form.name}
               onChange={handleChange}
               placeholder="What's your good name?"
-              className='py-4 px-6 rounded-lg outline-none border-none font-medium'
-              style={{
-                backgroundColor: "#FFC0CB", // Light pink background
-                color: "#4B0082", // Lavender text
-              }}
+              className="input-field"
             />
           </label>
-          <label className='flex flex-col'>
-            <span className='font-medium mb-4' style={{ color: "#4B0082" }}> {/* Lavender text */}
-              Your Email
+          <label className="flex flex-col gap-2.5">
+            <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/60">
+              Your email
             </span>
             <input
-              type='email'
-              name='email'
+              type="email"
+              name="email"
+              required
               value={form.email}
               onChange={handleChange}
-              placeholder="What's your web address?"
-              className='py-4 px-6 rounded-lg outline-none border-none font-medium'
-              style={{
-                backgroundColor: "#FFC0CB", // Light pink background
-                color: "#4B0082", // Lavender text
-              }}
+              placeholder="What's your email address?"
+              className="input-field"
             />
           </label>
-          <label className='flex flex-col'>
-            <span className='font-medium mb-4' style={{ color: "#4B0082" }}> {/* Lavender text */}
-              Your Message
+          <label className="flex flex-col gap-2.5">
+            <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/60">
+              Your message
             </span>
             <textarea
-              rows={7}
-              name='message'
+              rows={6}
+              name="message"
+              required
               value={form.message}
               onChange={handleChange}
-              placeholder='What do you want to say?'
-              className='py-4 px-6 rounded-lg outline-none border-none font-medium'
-              style={{
-                backgroundColor: "#FFC0CB", // Light pink background
-                color: "#4B0082", // Lavender text
-              }}
+              placeholder="What do you want to say?"
+              className="input-field resize-none"
             />
           </label>
 
-          <button
-            type='submit'
-            className='py-3 px-8 rounded-xl outline-none w-fit font-bold shadow-md'
-            style={{
-              backgroundColor: "#FF69B4", // Hot pink button background
-              color: "#FFF", // White text
-            }}
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button type="submit" disabled={loading} className="btn-primary group disabled:opacity-70">
+              {loading ? "Sending..." : "Send message"}
+              <HiPaperAirplane className="transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+            {status === "success" && (
+              <p role="status" className="text-[14px] text-emerald-300">
+                Thank you. I will get back to you as soon as possible.
+              </p>
+            )}
+            {status === "error" && (
+              <p role="alert" className="text-[14px] text-rose-300">
+                Ahh, something went wrong. Please try again.
+              </p>
+            )}
+          </div>
         </form>
+
+        <div className="mt-10 flex flex-wrap gap-2 border-t border-white/10 pt-8">
+          {socials.map(({ name, href, Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="chip transition-colors hover:border-neon-pink/50 hover:text-white"
+            >
+              <Icon className="h-4 w-4" />
+              {name}
+            </a>
+          ))}
+        </div>
       </motion.div>
 
       <motion.div
         variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
+        className="h-[350px] md:h-[550px] xl:h-auto xl:flex-1"
       >
         <EarthCanvas />
       </motion.div>

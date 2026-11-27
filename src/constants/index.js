@@ -23,6 +23,8 @@ import {
     jobit,
     tripguide,
     threejs,
+    python,
+    csharp,
     maze,
     meows,
     balls,
@@ -31,7 +33,8 @@ import {
     bomber,
     book,
     tic,
-    run
+    run,
+    sparktech
   } from "../assets";
   
   export const navLinks = [
@@ -42,8 +45,12 @@ import {
 
     
     {
-      id: "work",
-      title: "Work",
+      id: "experience",
+      title: "Experience",
+    },
+    {
+      id: "projects",
+      title: "Projects",
     },
     {
       id: "contact",
@@ -65,34 +72,42 @@ import {
       icon: backend,
     },
     {
-      title: "Game Deigning",
+      title: "Game Designing",
       icon: creator,
     },
   ];
   
   const technologies = [
     {
-      name: "unity",
+      name: "Unity",
       icon: html,
+    },
+    {
+      name: "C#",
+      icon: csharp,
+    },
+    {
+      name: "Python",
+      icon: python,
     },
     {
       name: "TensorFlow",
       icon: css,
     },
     {
-      name: "JavaScript",
+      name: "Jupyter",
       icon: javascript,
     },
     {
-      name: "TypeScript",
+      name: "scikit-learn",
       icon: typescript,
     },
     {
-      name: "React JS",
+      name: "HTML5",
       icon: reactjs,
     },
     {
-      name: "Redux Toolkit",
+      name: "CSS3",
       icon: redux,
     },
    
@@ -122,7 +137,7 @@ import {
       company_name: "Excel IT AI",
       icon: starbucks,
       iconBg: "#383E56",
-      date: "May 2023 - July2023",
+      date: "May 2023 - July 2023",
       points: [
         " Assisted in developing and maintaining server-side applications using modern backend technologies.",
         " Collaborated with cross-functional teams, including front-end developers, designers, and product managers, to ensure seamless integration between the backend and front-end systems.",
@@ -173,6 +188,21 @@ points: [
       ],
       
 
+    },
+    {
+      title: "Junior Game Developer",
+      company_name: "SparkTech Agency",
+      icon: sparktech,
+      iconBg: "#0A280C",
+      date: "July 2025 - June 2026",
+      points: [
+        "Developed and implemented engaging 2D and 3D game features using Unity and C#.",
+        "Worked with Unreal Engine to explore and implement basic gameplay mechanics and interactive features.",
+        "Collaborated with designers and team members to develop gameplay systems, integrate assets, and improve game functionality.",
+        "Implemented player controls, game mechanics, animations, and user interface elements to enhance gameplay experiences.",
+        "Debugged and optimized gameplay functionality to improve performance and ensure smooth gameplay.",
+        "Assisted in prototyping, testing, and refining game features based on project requirements.",
+      ],
     },
   ];
   

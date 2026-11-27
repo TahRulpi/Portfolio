@@ -1,60 +1,54 @@
-import React from "react";
-import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 
-import { styles } from "../styles";
 import { services } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
+import { fadeIn } from "../utils/motion";
+import SectionHeader from "./SectionHeader";
+
+const accents = [
+  "from-neon-pink/30 to-transparent",
+  "from-neon-violet/30 to-transparent",
+  "from-neon-cyan/25 to-transparent",
+  "from-fuchsia-500/30 to-transparent",
+];
 
 const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className='xs:w-[250px] w-full'>
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.5, 0.75)}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
-    >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-        style={{
-          background: "linear-gradient(to bottom, #ffffff, #ff69b4)", // White to pink gradient
-        }}
-      >
-        <img
-          src={icon}
-          alt='web-development'
-          className='w-16 h-16 object-contain'
-        />
-
-        <h3 className='text-black text-[20px] font-bold text-center'>
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  </Tilt>
+  <motion.div
+    variants={fadeIn("up", "spring", index * 0.15, 0.75)}
+    whileHover={{ y: -8 }}
+    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    className="glass glass-hover gradient-border group overflow-hidden p-7"
+  >
+    <div
+      className={`absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br ${accents[index % accents.length]} blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-60`}
+    />
+    <span className="font-mono text-[11px] tracking-[0.2em] text-white/40">
+      0{index + 1}
+    </span>
+    <div className="mt-6 grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-white/5">
+      <img src={icon} alt="" className="h-10 w-10 object-contain" />
+    </div>
+    <h3 className="mt-6 font-display text-[20px] font-semibold text-white">{title}</h3>
+  </motion.div>
 );
 
 const About = () => {
   return (
     <>
-      <motion.div variants={textVariant()}>
-        {/* Updated to white text */}
-        <p className={`${styles.sectionSubText} text-white`}>My Intro</p>
-        <h2 className={`${styles.sectionHeadText} text-white`}>Overview.</h2>
-      </motion.div>
+      <SectionHeader level="01" label="My intro" title="Overview" accent="." />
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
-        className='mt-4 text-white text-[17px] max-w-3xl leading-[30px]' // Updated to white text
+        className="mt-6 max-w-3xl text-[17px] leading-[1.8] text-secondary"
       >
-        I'm a Unity game developer and designer who loves creating fun and immersive experiences. I’m all about crafting cool gameplay, building eye-catching 3D worlds, and adding smart AI to make games stand out. Whether it’s coding in C# or working on AI backend stuff, I’m always ready to learn and bring fresh ideas to the table. Let’s team up and turn your game ideas into something awesome!
+        I&apos;m a Unity game developer and designer who loves creating fun and immersive
+        experiences. I&apos;m all about crafting cool gameplay, building eye-catching 3D
+        worlds, and adding smart AI to make games stand out. Whether it&apos;s coding in C#
+        or working on AI backend stuff, I&apos;m always ready to learn and bring fresh ideas
+        to the table. Let&apos;s team up and turn your game ideas into something awesome!
       </motion.p>
 
-      <div className='mt-20 flex flex-wrap gap-10'>
+      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {services.map((service, index) => (
           <ServiceCard key={service.title} index={index} {...service} />
         ))}

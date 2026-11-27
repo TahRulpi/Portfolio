@@ -20,11 +20,14 @@ import redux from "./tech/css.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/Scikit.png";
 import threejs from "./tech/threejs.svg";
+import python from "./tech/python.png";
+import csharp from "./tech/csharp.png";
 
 import meta from "./company/riseup.png";
 import shopify from "./company/ghost.png";
 import starbucks from "./company/excelit.png";
 import tesla from "./company/eappair.png";
+import sparktech from "./company/sparktech.png";
 
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
@@ -61,10 +64,13 @@ export {
   tailwind,
   typescript,
   threejs,
+  python,
+  csharp,
   meta,
   shopify,
   starbucks,
   tesla,
+  sparktech,
   carrent,
   jobit,
   tripguide,

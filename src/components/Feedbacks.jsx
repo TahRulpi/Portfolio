@@ -1,65 +1,63 @@
-import React from "react";
 import { motion } from "framer-motion";
+import { HiArrowUpRight } from "react-icons/hi2";
+import { FaGraduationCap } from "react-icons/fa";
 
-import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
+import { fadeIn } from "../utils/motion";
 import { testimonials } from "../constants";
+import SectionHeader from "./SectionHeader";
 
-const FeedbackCard = ({ testimonial, name, designation, company, image }) => (
-  <motion.div
-    variants={fadeIn("right", "spring", 0.5, 0.75)}
-    className="flex flex-row items-center gap-6 bg-white shadow-lg p-6 rounded-lg hover:shadow-2xl transition-shadow duration-300"
-    style={{
-      backgroundColor: "rgba(255, 255, 255, 0.18)",
-      border: "1px solid #ddd",
-    }}
-  >
-    <div>
-      <p className="text-gray-700 text-[20px] italic">"{testimonial}"</p>
-      <div className="mt-4"></div>
-    </div>
-  </motion.div>
-);
+const keywords = ["PPG signals", "Stress detection", "Wavelet transforms", "WESAD dataset"];
 
 const Feedbacks = () => {
   return (
-    <div className="mt-12">
-      <div
-        className={`rounded-lg ${styles.padding}`}
-        style={{
-          backgroundColor: "rgba(0, 0, 0, 0)",
-          color: "#fff",
-          textAlign: "center",
-        }}
-      >
-        <motion.div variants={textVariant()}>
-          <p className={`${styles.sectionSubText} text-center text-gray-300`}>
-            Take a look at my
-          </p>
-          <h2 className={`${styles.sectionHeadText} text-center text-white`}>
-            Thesis Articles
-          </h2>
-        </motion.div>
-      </div>
-      <div className="flex flex-row gap-6 overflow-x-auto mt-8 p-4">
-        {testimonials.map((testimonial, index) => (
-          <FeedbackCard key={testimonial.name} {...testimonial} />
-        ))}
-      </div>
-      <div className="mt-8 text-center">
-  <a
-    href="https://drive.google.com/file/d/13faUCrq0bysiK6ch4kIyKnMkowRT1OkW/view?usp=drive_link" // Replace with your actual Google Drive link
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-block bg-white text-purple-600 font-medium py-2 px-4 rounded-lg border border-purple-600 hover:bg-purple-600 hover:text-white transition-colors duration-300"
-  >
-    View Full Thesis Paper
-  </a>
-</div>
+    <>
+      <SectionHeader level="05" label="Take a look at my" title="Thesis" accent="Research" center />
 
-    </div>
+      {testimonials.map((item, index) => (
+        <motion.div
+          key={`thesis-${index}`}
+          variants={fadeIn("up", "spring", 0.2, 0.75)}
+          className="glass gradient-border mx-auto mt-12 max-w-4xl overflow-hidden p-7 sm:p-10"
+        >
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-neon-violet/30 blur-3xl" />
+          <div className="flex items-center gap-4">
+            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-neon-pink to-neon-violet shadow-glow">
+              <FaGraduationCap className="h-6 w-6 text-white" />
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neon-cyan">
+                Undergraduate thesis
+              </p>
+              <p className="font-display text-[19px] font-semibold text-white">
+                Denoising PPG signals for stress detection
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6 text-[15.5px] leading-[1.85] text-secondary">{item.testimonial}</p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {keywords.map((k) => (
+              <span key={k} className="chip !text-[12px]">
+                {k}
+              </span>
+            ))}
+          </div>
+
+          <a
+            href="https://drive.google.com/file/d/13faUCrq0bysiK6ch4kIyKnMkowRT1OkW/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary group mt-8"
+          >
+            View full thesis paper
+            <HiArrowUpRight className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </motion.div>
+      ))}
+    </>
   );
 };
 
-export default SectionWrapper(Feedbacks, "");
+export default SectionWrapper(Feedbacks, "thesis");

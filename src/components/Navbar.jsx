@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
 
-import { styles } from "../styles";
 import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
+import { socials } from "../constants/socials";
+import { logo } from "../assets";
 
 const Navbar = () => {
   const [active, setActive] = useState("");
@@ -11,154 +13,165 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Highlight the section that is currently on screen
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const link = navLinks.find((n) => n.id === entry.target.dataset.spy);
+            if (link) setActive(link.title);
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    navLinks.forEach(({ id }) => {
+      const section = document.getElementById(id)?.parentElement;
+      if (section) {
+        section.dataset.spy = id;
+        observer.observe(section);
+      }
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <nav
-  className={`${
-    styles.paddingX
-  } w-full flex items-center py-3 fixed top-0 z-20 transition-all duration-300`}
-  style={{
-    backgroundColor: scrolled ? "rgba(245, 149, 222, 0.6)" : "rgba(147, 19, 130, 0.11)", // Light lavender color
-    boxShadow: scrolled ? "0 4px 10px rgba(55, 30, 220, 0.71)" : "none", // Optional shadow when scrolled
-  }}
->
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
+    <nav className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={`flex w-full max-w-6xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-6 ${
+          scrolled
+            ? "border-white/10 bg-[#0c0826]/70 shadow-[0_10px_40px_-15px_rgba(139,92,246,0.6)] backdrop-blur-xl"
+            : "border-transparent bg-transparent"
+        }`}
+      >
         <Link
-          to="https://www.youtube.com/@cherrygamingTRx/videos"
-          className="flex items-center gap-2"
+          to="/"
+          className="group flex items-center gap-2.5"
           onClick={() => {
             setActive("");
-            
+            setToggle(false);
+            window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt="logo" className="w-10 h-10 object-contain" />
-          <p className="text-pink-700 text-[18px] font-bold cursor-pointer flex">
-  <a 
-    href="https://www.youtube.com/@cherrygamingTRx" 
-    target="_blank" 
-    rel="noopener noreferrer" 
-    className="sm:block hidden text-purple-600 hover:text-pink-600"
-  >
-    Cherry Gaming
-  </a>
-</p>
-
+          <img
+            src={logo}
+            alt="Cherry Gaming logo"
+            className="h-9 w-9 object-contain brightness-0 invert transition-transform duration-500 group-hover:rotate-12"
+          />
+          <p className="font-display text-[17px] font-bold tracking-tight text-white">
+            Cherry<span className="text-gradient">Gaming</span>
+          </p>
         </Link>
 
-        <ul className="list-none hidden sm:flex flex-row gap-10 items-center">
+        <ul className="hidden list-none items-center gap-1 md:flex">
           {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-pink-600" : "text-purple-500"
-              } hover:text-pink-600 text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
+            <li key={nav.id}>
+              <a
+                href={`#${nav.id}`}
+                onClick={() => setActive(nav.title)}
+                className={`relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors duration-300 ${
+                  active === nav.title ? "text-white" : "text-white/60 hover:text-white"
+                }`}
+              >
+                {active === nav.title && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-white/10"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                {nav.title}
+              </a>
             </li>
           ))}
-
-          {/* Social Media Links */}
-          <li className="flex gap-4 items-center">
-            <a
-              href="https://github.com/TahRulpi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-purple-500 hover:text-pink-600 text-[20px]"
-            >
-              <i className="fab fa-github"></i>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/tahlamuna-rulpi-1ab164227/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-purple-500 hover:text-pink-600 text-[20px]"
-            >
-              <i className="fab fa-linkedin"></i>
-            </a>
-            <a
-              href="https://rulpi10.itch.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-purple-500 hover:text-pink-600 text-[20px]"
-            >
-              <i className="fab fa-itch-io"></i>
-            </a>
-          </li>
         </ul>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="w-[28px] h-[28px] object-contain"
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 bg-gradient-to-r from-pink-200 to-purple-200 absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-pink-600" : "text-purple-500"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-              {/* Social Media Links */}
-              <li className="flex gap-4 items-center mt-4">
-                <a
-                  href="https://github.com/TahRulpi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-purple-500 hover:text-pink-600 text-[20px]"
-                >
-                  <i className="fab fa-github"></i>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/tahlamuna-rulpi-1ab164227/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-purple-500 hover:text-pink-600 text-[20px]"
-                >
-                  <i className="fab fa-linkedin"></i>
-                </a>
-                <a
-                  href="https://rulpi10.itch.io"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-purple-500 hover:text-pink-600 text-[20px]"
-                >
-                  <i className="fab fa-itch-io"></i>
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div className="hidden items-center gap-1 md:flex">
+          {socials.map(({ name, href, Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              className="grid h-9 w-9 place-items-center rounded-full text-white/60 transition-all duration-300 hover:bg-white/10 hover:text-neon-pink"
+            >
+              <Icon className="h-[17px] w-[17px]" />
+            </a>
+          ))}
         </div>
+
+        <button
+          type="button"
+          aria-label={toggle ? "Close menu" : "Open menu"}
+          aria-expanded={toggle}
+          onClick={() => setToggle(!toggle)}
+          className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white md:hidden"
+        >
+          {toggle ? <HiX className="h-5 w-5" /> : <HiMenuAlt3 className="h-5 w-5" />}
+        </button>
       </div>
+
+      <AnimatePresence>
+        {toggle && (
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="glass absolute inset-x-3 top-[76px] p-6 md:hidden"
+            style={{ background: "rgba(14, 9, 40, 0.92)" }}
+          >
+            <ul className="flex flex-col gap-1">
+              {navLinks.map((nav, i) => (
+                <motion.li
+                  key={nav.id}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 * i }}
+                >
+                  <a
+                    href={`#${nav.id}`}
+                    onClick={() => {
+                      setToggle(false);
+                      setActive(nav.title);
+                    }}
+                    className={`flex items-center justify-between rounded-2xl px-4 py-3 font-display text-[18px] font-semibold ${
+                      active === nav.title ? "bg-white/10 text-white" : "text-white/70"
+                    }`}
+                  >
+                    {nav.title}
+                    <span className="font-mono text-[11px] text-neon-pink/80">
+                      0{i + 1}
+                    </span>
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <div className="mt-5 flex gap-2 border-t border-white/10 pt-5">
+              {socials.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/5 text-white/80"
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
