@@ -41,11 +41,14 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className="mt-6 max-w-3xl text-[17px] leading-[1.8] text-secondary"
       >
-        I&apos;m a Unity game developer and designer who loves creating fun and immersive
-        experiences. I&apos;m all about crafting cool gameplay, building eye-catching 3D
-        worlds, and adding smart AI to make games stand out. Whether it&apos;s coding in C#
-        or working on AI backend stuff, I&apos;m always ready to learn and bring fresh ideas
-        to the table. Let&apos;s team up and turn your game ideas into something awesome!
+        I’m a Software and Game Developer passionate about building innovative software
+        solutions and engaging gaming experiences. I enjoy turning ideas into functional,
+        user-friendly applications and immersive games through programming, creative
+        problem-solving, and technology. With experience in C#, C++, Python, Unity, and
+        foundational Unreal Engine development, I’m interested in software engineering, game
+        mechanics, interactive 3D environments, and AI-driven solutions. I’m always eager to
+        learn new technologies, explore creative ideas, and take on challenges that help me
+        grow as a developer. Let’s collaborate and build something impactful!
       </motion.p>
 
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
