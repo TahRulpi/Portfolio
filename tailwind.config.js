@@ -4,16 +4,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#07051a",
-        secondary: "#a7a3c9",
-        tertiary: "#120d2e",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        primary: "#fbe9f5",
+        secondary: "#7b5a8e",
+        tertiary: "#f3e6ff",
+        "black-100": "#f7e4f3",
+        "black-200": "#efdcf7",
+        "white-100": "#4a2a5e",
+        // "white" is remapped to plum ink for the light pink/lavender theme; use "snow" for true white
+        white: "#3d1f4f",
+        snow: "#ffffff",
         neon: {
-          pink: "#ff4fd8",
-          violet: "#8b5cf6",
-          cyan: "#22d3ee",
+          pink: "#ec4fb0",
+          violet: "#a36bf2",
+          cyan: "#c0569f",
         },
       },
       fontFamily: {
@@ -22,9 +25,9 @@ module.exports = {
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
       },
       boxShadow: {
-        card: "0 30px 80px -20px rgba(10, 4, 40, 0.8)",
-        glow: "0 0 40px -6px rgba(255, 79, 216, 0.55)",
-        "glow-violet": "0 0 40px -6px rgba(139, 92, 246, 0.6)",
+        card: "0 30px 80px -20px rgba(160, 80, 150, 0.35)",
+        glow: "0 0 40px -6px rgba(236, 79, 176, 0.45)",
+        "glow-violet": "0 0 40px -6px rgba(163, 107, 242, 0.45)",
       },
       screens: {
         xs: "450px",

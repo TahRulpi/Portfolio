@@ -27,7 +27,7 @@ const Tech = () => {
             <span className="absolute left-2.5 top-2 font-mono text-[9px] text-white/30">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <div className="grid h-14 w-14 place-items-center rounded-full bg-white/90 p-2.5 shadow-[0_0_30px_-6px_rgba(255,79,216,0.6)] transition-transform duration-500 group-hover:scale-110 sm:h-16 sm:w-16">
+            <div className="grid h-14 w-14 place-items-center rounded-full bg-snow p-2.5 shadow-[0_0_30px_-6px_rgba(255,79,216,0.6)] transition-transform duration-500 group-hover:scale-110 sm:h-16 sm:w-16">
               <img
                 src={technology.icon}
                 alt={technology.name}

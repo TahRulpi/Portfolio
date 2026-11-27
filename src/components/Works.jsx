@@ -66,13 +66,13 @@ const ProjectCard = ({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0724] via-[#0b0724]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#3d1f4f]/40 via-transparent to-transparent" />
         <div className="absolute left-4 top-4 flex gap-2">
-          <span className="rounded-full bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-md">
+          <span className="rounded-full bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-snow backdrop-blur-md">
             {category}
           </span>
           {team && (
-            <span className="rounded-full bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-neon-cyan backdrop-blur-md">
+            <span className="rounded-full bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-[#ffd1ee] backdrop-blur-md">
               {team}
             </span>
           )}

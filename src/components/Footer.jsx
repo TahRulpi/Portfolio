@@ -3,7 +3,7 @@ import { socials } from "../constants/socials";
 import { logo } from "../assets";
 
 const Footer = () => (
-  <footer className="relative border-t border-white/10 bg-[#05031280]">
+  <footer className="relative border-t border-white/10 bg-snow/40">
     <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-12 md:flex-row md:items-start md:justify-between">
       <div className="max-w-sm">
         <div className="flex items-center gap-2.5">

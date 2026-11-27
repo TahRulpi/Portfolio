@@ -51,7 +51,7 @@ const ExperienceCard = ({ experience, index, latest }) => {
             {experience.date}
           </span>
           {latest && (
-            <span className="rounded-full bg-gradient-to-r from-neon-pink to-neon-violet px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-white">
+            <span className="rounded-full bg-gradient-to-r from-neon-pink to-neon-violet px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-snow">
               Latest
             </span>
           )}

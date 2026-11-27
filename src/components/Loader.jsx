@@ -14,7 +14,7 @@ const CanvasLoader = () => {
           fontFamily: '"JetBrains Mono Variable", monospace',
           fontSize: 12,
           letterSpacing: "0.2em",
-          color: "#e9e7ff",
+          color: "#3d1f4f",
         }}
       >
         LOADING {progress.toFixed(0)}%

@@ -43,13 +43,13 @@ const Hero = () => {
     <section className="relative mx-auto h-[100svh] min-h-[760px] w-full overflow-hidden">
       {/* Background */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_20%,rgba(139,92,246,0.35),transparent_60%),radial-gradient(ellipse_60%_50%_at_10%_80%,rgba(255,79,216,0.25),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_20%,rgba(163,107,242,0.28),transparent_60%),radial-gradient(ellipse_60%_50%_at_10%_80%,rgba(236,79,176,0.22),transparent_60%)]" />
         <div className="bg-grid absolute inset-0" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-primary" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-transparent" />
         {sparkles.map((s, i) => (
           <motion.span
             key={i}
-            className="absolute rounded-full bg-white"
+            className="absolute rounded-full bg-neon-pink"
             style={{ width: s.size, height: s.size, left: `${s.x}%`, top: `${s.y}%` }}
             animate={{ opacity: [0.1, 0.9, 0.1], scale: [0.8, 1.2, 0.8] }}
             transition={{ duration: s.duration, delay: s.delay, repeat: Infinity }}

@@ -47,7 +47,7 @@ const Navbar = () => {
       <div
         className={`flex w-full max-w-6xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-6 ${
           scrolled
-            ? "border-white/10 bg-[#0c0826]/70 shadow-[0_10px_40px_-15px_rgba(139,92,246,0.6)] backdrop-blur-xl"
+            ? "border-white/10 bg-[#fdeef8]/75 shadow-[0_10px_40px_-15px_rgba(200,100,180,0.45)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
       >
@@ -127,7 +127,7 @@ const Navbar = () => {
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             className="glass absolute inset-x-3 top-[76px] p-6 md:hidden"
-            style={{ background: "rgba(14, 9, 40, 0.92)" }}
+            style={{ background: "rgba(253, 236, 248, 0.96)" }}
           >
             <ul className="flex flex-col gap-1">
               {navLinks.map((nav, i) => (

@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --bg: #07051a;
-  --pink: #ff4fd8;
-  --violet: #8b5cf6;
-  --cyan: #22d3ee;
-  color-scheme: dark;
+  --bg: #fbe9f5;
+  --pink: #ec4fb0;
+  --violet: #a36bf2;
+  --cyan: #c0569f;
+  color-scheme: light;
 }
 
 html {
@@ -17,14 +17,16 @@ html {
 body {
   @apply font-sans antialiased;
   background-color: var(--bg);
-  color: #e9e7ff;
+  background-image: linear-gradient(165deg, #fde4f1 0%, #f1e4ff 38%, #fbe6f6 70%, #ecdfff 100%);
+  background-attachment: fixed;
+  color: #3d1f4f;
   min-height: 100vh;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(255, 79, 216, 0.35);
-  color: #fff;
+  background: rgba(236, 79, 176, 0.25);
+  color: #3d1f4f;
 }
 
 /* Scrollbar */
@@ -44,12 +46,12 @@ body {
 
 @layer components {
   .glass {
-    @apply relative rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 30px 80px -30px rgba(5, 2, 30, 0.9);
+    @apply relative rounded-3xl border border-white/10 bg-snow/50 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7), 0 24px 60px -28px rgba(170, 90, 160, 0.45);
   }
 
   .glass-hover {
-    @apply transition-all duration-300 hover:border-white/20 hover:bg-white/[0.07];
+    @apply transition-all duration-300 hover:border-neon-pink/30 hover:bg-snow/70;
   }
 
   .gradient-border {
@@ -61,7 +63,7 @@ body {
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(255, 79, 216, 0.7), rgba(139, 92, 246, 0.25) 40%, rgba(34, 211, 238, 0.6));
+    background: linear-gradient(135deg, rgba(236, 79, 176, 0.6), rgba(163, 107, 242, 0.25) 40%, rgba(192, 86, 159, 0.5));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -69,7 +71,7 @@ body {
   }
 
   .text-gradient {
-    background: linear-gradient(90deg, #ff4fd8, #b26bff 45%, #22d3ee);
+    background: linear-gradient(90deg, #e0409f, #a35ae8 50%, #d0489a);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -78,7 +80,7 @@ body {
   }
 
   .hud-label {
-    @apply font-mono text-[11px] sm:text-[13px] uppercase tracking-[0.18em] sm:tracking-[0.25em] text-neon-pink/90 inline-flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3;
+    @apply font-mono text-[11px] sm:text-[13px] uppercase tracking-[0.18em] sm:tracking-[0.25em] text-neon-pink inline-flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3;
   }
   .hud-label::before {
     content: "";
@@ -86,36 +88,36 @@ body {
   }
 
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-display font-semibold text-white transition-all duration-300;
-    background: linear-gradient(110deg, #ff4fd8, #8b5cf6 55%, #6366f1);
-    box-shadow: 0 10px 40px -10px rgba(255, 79, 216, 0.7);
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-display font-semibold text-snow transition-all duration-300;
+    background: linear-gradient(110deg, #ec4fb0, #b46ef0 55%, #9b7bf5);
+    box-shadow: 0 10px 34px -10px rgba(236, 79, 176, 0.6);
   }
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 50px -10px rgba(255, 79, 216, 0.9);
+    box-shadow: 0 16px 44px -10px rgba(236, 79, 176, 0.8);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 font-display font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-neon-cyan/60 hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-neon-pink/30 bg-snow/60 px-7 py-3.5 font-display font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-neon-pink/60 hover:bg-snow/80;
   }
 
   .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-white/80 backdrop-blur-md;
+    @apply inline-flex items-center gap-2 rounded-full border border-neon-pink/20 bg-snow/60 px-3.5 py-1.5 text-[13px] font-medium text-white/80 backdrop-blur-md;
   }
 
   .input-field {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-white placeholder:text-white/35 outline-none transition-all duration-300 focus:border-neon-pink/70 focus:bg-white/[0.07];
+    @apply w-full rounded-2xl border border-white/10 bg-snow/60 px-5 py-4 text-white placeholder:text-white/35 outline-none transition-all duration-300 focus:border-neon-pink/70 focus:bg-snow/80;
   }
   .input-field:focus {
-    box-shadow: 0 0 0 4px rgba(255, 79, 216, 0.12);
+    box-shadow: 0 0 0 4px rgba(236, 79, 176, 0.15);
   }
 }
 
 /* Background layers */
 .bg-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(160, 80, 150, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 80, 150, 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
@@ -135,15 +137,15 @@ body {
   position: absolute;
   border-radius: 9999px;
   filter: blur(90px);
-  opacity: 0.45;
+  opacity: 0.3;
   pointer-events: none;
 }
 
 /* Tag colours used by project tags in constants */
-.blue-text-gradient { color: #67e8f9; }
-.pink-text-gradient { color: #f9a8d4; }
-.green-text-gradient { color: #86efac; }
-.orange-text-gradient { color: #fdba74; }
+.blue-text-gradient { color: #7c3aed; }
+.pink-text-gradient { color: #db2777; }
+.green-text-gradient { color: #0f8a66; }
+.orange-text-gradient { color: #c2410c; }
 
 @keyframes gradient-x {
   0%, 100% { background-position: 0% 50%; }
@@ -155,7 +157,7 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.12);
+  border: 3px solid rgba(160, 80, 150, 0.15);
   border-top-color: var(--pink);
   border-right-color: var(--violet);
   animation: spin 0.9s linear infinite;

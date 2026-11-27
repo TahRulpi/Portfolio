@@ -16,7 +16,7 @@ import {
 const App = () => {
   return (
     <BrowserRouter>
-      <div className="noise relative z-0 min-h-screen overflow-x-hidden bg-primary">
+      <div className="noise relative z-0 min-h-screen overflow-x-hidden">
         {/* Ambient glows that run down the page */}
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="blob left-[-10%] top-[110vh] h-[480px] w-[480px] bg-neon-violet" />
